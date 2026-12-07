@@ -11,3 +11,6 @@ python-dotenv==1.0.1
 
 #  observability 
 glassflow-rius>=1.0,<2.0
+
+# aws communication
+boto3==1.37.38
