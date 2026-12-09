@@ -1,7 +1,8 @@
 from langchain_core.messages import SystemMessage, HumanMessage
 from backend.integrations.llm.client import get_chat_model
+from backend.observability.tracing import trace
 
-
+@trace("answer")
 def answer(question, evidence, history=None):
 
     system = (
