@@ -47,6 +47,8 @@ def index():
     log.info('Pinecone index %s ready', name)
     return pc.Index(name)
 
+# In Pinecone, an index is the vector database resource that stores vectors and supports similarity search.
+
 def namespace(tenant):
     return 'tenant-' + tenant
 

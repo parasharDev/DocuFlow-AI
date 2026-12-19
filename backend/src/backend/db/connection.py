@@ -6,7 +6,7 @@ from psycopg.rows import dict_row
 from backend.core.config import settings
 
 
-@contextmanager # Manages the database connection lifecycle (open, use, close)
+@contextmanager # Manages the database connection lifecycle (open, use, close). @contextmanager manages the lifecycle using Python's with statement.
 def connection():
     url = settings().database_url
 
@@ -15,7 +15,7 @@ def connection():
 
     with psycopg.connect(
         url,
-        row_factory=dict_row,
-        connect_timeout=10
+        row_factory=dict_row, # makes database query results behave like dictionaries.
+        connect_timeout=10 # maximum time, in seconds, to wait for the connection to be established.
     ) as conn:
         yield conn

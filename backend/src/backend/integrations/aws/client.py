@@ -26,3 +26,5 @@ def client(service):
         )
 
     return boto3.client(service, **options)
+
+    # boto3.client(), creates a Python client object for a particular AWS service.
