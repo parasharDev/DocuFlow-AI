@@ -17,6 +17,7 @@ def generate_answer(question, evidence, history=None):
         f"{row['role']}: {row['content'][:1200]}"
         for row in (history or [])
     )
+    # recent will be a string, seperated by new lines
 
     prompt = (
         f"PRIOR CONVERSATION (context only, not evidence):\n{recent}\n\n"

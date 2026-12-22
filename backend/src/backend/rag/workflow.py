@@ -20,8 +20,18 @@ class State(TypedDict, total=False):
     status: str
     history: list
 
-# principal: information about user
+# question:	Current user question
+# principal: Authenticated user's information
+# passages:	Retrieved document chunks
+# answer: LLM-generated answer
+# sources: References used to generate the answer
+# status: Workflow result status
+# history: Previous conversation messages
+# total=False means all fields are optional
 
+
+
+# validates the user's question before processing it.
 @trace("guard")
 def guard(s):
     return {
@@ -75,7 +85,7 @@ def retrieve(s):
         "sources": sources,
     }
 
-
+# decides which node should execute after document retrieval
 def route(s):
     return "generate" if s["passages"] else "no_evidence"
 
@@ -99,6 +109,8 @@ def generate(s):
         f'{hit["metadata"].get("text", "")}'
         for i, hit in enumerate(s["passages"])
     )
+
+    # chunk is stored as text meta data and passed to the LLM
 
     answer = generate_answer(
         question=s["question"],

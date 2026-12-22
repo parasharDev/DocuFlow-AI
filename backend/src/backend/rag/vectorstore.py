@@ -47,15 +47,20 @@ def index():
     log.info('Pinecone index %s ready', name)
     return pc.Index(name)
 
-# In Pinecone, an index is the vector database resource that stores vectors and supports similarity search.
+# In Pinecone, the Pinecone data structure stores and searches vector embeddings..
+
 
 def namespace(tenant):
     return 'tenant-' + tenant
+
 
 @trace("upsert")
 def upsert(tenant, records):
     return index().upsert(vectors=records, namespace=namespace(tenant))
 
+
+# searches Pinecone for document chunks that are relevant to the user's question,
+#  while applying access-control filters.
 @trace("search")
 def search(tenant, vector, groups, owner, limit=5):
     acl = {'$or': [{'allowed_groups': {'$in': list(groups)}},
@@ -64,6 +69,7 @@ def search(tenant, vector, groups, owner, limit=5):
                            namespace=namespace(tenant), filter=acl)
     return [{'id': m.id, 'score': m.score, 'metadata': m.metadata or {}}
             for m in result.matches]
+
 
 def delete_document(tenant, ids):
     if ids:
