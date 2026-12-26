@@ -10,7 +10,7 @@ def history(tenant: str, conversation_id: uuid.UUID):
             """
             SELECT role, content
             FROM (
-                SELECT role, content, 
+                SELECT role, content
                 FROM chat_messages
                 WHERE tenant_id = %s
                   AND conversation_id = %s

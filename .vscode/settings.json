@@ -15,5 +15,8 @@
             "database": "docuflow_ai",
             "username": "docuflow_user"
         }
+    ],
+    "python.analysis.extraPaths": [
+        "./backend"
     ]
 }
