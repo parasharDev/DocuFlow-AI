@@ -7,7 +7,7 @@ from backend.core.config import settings
 from backend.db.connection import connection
 from backend.db.audit import audit
 from backend.integrations.aws import client
-from worker.ingest import process_s3_key
+from backend.worker.ingest import process_s3_key
 
 class Upload(BaseModel):
     filename: str = Field(min_length=1, max_length=180)

@@ -10,7 +10,7 @@ from backend.core.config import settings
 from backend.db.connection import connection
 from backend.db.audit import audit
 from backend.integrations.aws import client
-from backend.integrations.llm import embed
+from backend.integrations.llm.embeddings import embed
 from backend.rag.vectorstore import upsert
 from backend.observability.tracing import trace
 

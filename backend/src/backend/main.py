@@ -10,7 +10,7 @@ from backend.api import (
     approvals,
     admin,
 )
-from backend.observability.tracing import initialize
+from backend.observability.setup import initialize
 
 
 # Initialize observability

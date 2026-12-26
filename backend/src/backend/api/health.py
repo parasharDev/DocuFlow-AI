@@ -19,6 +19,7 @@ def ready():
         return {"status": "ready"}
 
     except Exception as exc:
+        print(f"Database connection failed: {repr(exc)}")
         raise HTTPException(
             status_code=503,
             detail="Database unavailable",
