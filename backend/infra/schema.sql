@@ -1,3 +1,7 @@
+-- owner_sub	Identifies the document owner
+-- tenant_id	Identifies the organisation
+-- allowed_groups	Defines which groups can access the document
+
 CREATE TABLE IF NOT EXISTS documents (
  id uuid PRIMARY KEY, tenant_id text NOT NULL, title text NOT NULL, owner_sub text NOT NULL,
  allowed_groups text[] NOT NULL, s3_key text NOT NULL UNIQUE,
@@ -28,7 +32,10 @@ CREATE TABLE IF NOT EXISTS approvals (
 
 CREATE INDEX IF NOT EXISTS approvals_tenant_idx ON approvals(tenant_id,status);
 
--- Persistent short-term conversation memory (Aurora, no local database).
+-- Persistent short-term conversation memory.
+-- id identifies an individual message.
+-- conversation_id identifies the conversation to which that message belongs.;
+
 CREATE TABLE IF NOT EXISTS chat_messages (
  id bigserial PRIMARY KEY,
  tenant_id text NOT NULL,

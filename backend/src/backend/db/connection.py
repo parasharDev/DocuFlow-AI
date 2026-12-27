@@ -15,7 +15,7 @@ def connection():
 
     with psycopg.connect(
         url,
-        row_factory=dict_row, # makes database query results behave like dictionaries.
+        row_factory=dict_row, # By default, Psycopg can return query results as tuples.dict_row makes database query results behave like dictionaries.
         connect_timeout=10 # maximum time, in seconds, to wait for the connection to be established.
     ) as conn:
         yield conn

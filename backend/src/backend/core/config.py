@@ -30,3 +30,4 @@ class Settings(BaseSettings):
 @lru_cache
 def settings() -> Settings:
     return Settings()
+# returns the setting object

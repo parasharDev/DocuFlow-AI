@@ -11,9 +11,9 @@
             "server": "dpg-dcbf26mc6qcc73e315ug-a.singapore-postgres.render.com",
             "port": 5432,
             "driver": "PostgreSQL",
-            "name": "Render PostgreSQL",
             "database": "docuflow_ai",
-            "username": "docuflow_user"
+            "name": "Render PostgreSQL",
+            "username": "root123"
         }
     ],
     "python.analysis.extraPaths": [
